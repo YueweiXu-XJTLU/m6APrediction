@@ -21,9 +21,9 @@ Both return the **positive-class probability** and a **binary status** **(“Pos
 
 ## Installation
 
-You can install the package from GitHub with either `devtools` or `remotes`.
+You can install the package from GitHub with either `devtools`, `remotes`, or local package archive.
 
-```r
+```R
 # Use remotes
 install.packages("remotes")
 remotes::install_github("YueweiXu-XJTLU/m6APrediction")
@@ -31,6 +31,9 @@ remotes::install_github("YueweiXu-XJTLU/m6APrediction")
 # Use devtools
 install.packages("devtools")
 devtools::install_github("YueweiXu-XJTLU/m6APrediction")
+
+# Use local package archive (tar.gz)
+install.packages("m6APrediction_1.0.0.tar.gz", repos = NULL, type = "source")
 ```
 >  Note:
 >
@@ -45,7 +48,7 @@ devtools::install_github("YueweiXu-XJTLU/m6APrediction")
 
 1. Batch-samples prediction with `prediction_multiple()`: 
 
-   ```{r}
+   ```R
    library(m6APrediction)
    
    # Load a trained model and an example feature table bundled with the package
@@ -57,15 +60,18 @@ devtools::install_github("YueweiXu-XJTLU/m6APrediction")
    
    # Inspect the first rows
    head(results)
+   ```
+
+   
 
 2. Single-sample prediction with `prediction_single()`: 
 
-   ```{r}
+   ```R
    library(m6APrediction)
-   
+      
    # Load a trained model bundled with the package
    rf_fit <- readRDS(system.file("extdata", "rf_fit.rds", package = "m6APrediction"))
-   
+      
    # Run single sample prediction
    results <- prediction_single(
      ml_fit                     = rf_fit,
@@ -78,10 +84,12 @@ devtools::install_github("YueweiXu-XJTLU/m6APrediction")
      DNA_5mer                   = "GGACA",
      positive_threshold         = 0.5
    )
-   
+      
    # Inspect the named vector
    results
    ```
+
+   
 
 ---
 
@@ -91,7 +99,7 @@ Two plots are provided to demonstrate the robustness of the Random Forest classi
 
 <img src="inst/img/curves.png"> 
 
-The model achieves an **AUC ROC at 0.88** and **AUC ROC at 0.70**, indicating that the model could reliably distinguishes m6A-positive from m6A-negative sites with high confidence across well selected probability thresholds.
+The model achieves an **AUC ROC at 0.88** and **AUC PRC at 0.70**, indicating that the model could reliably distinguishes m6A-positive from m6A-negative sites with high confidence across well selected probability thresholds.
 
 ---
 
