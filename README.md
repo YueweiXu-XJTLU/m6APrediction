@@ -21,7 +21,7 @@ Both return the **positive-class probability** and a **binary status** **(“Pos
 
 ## Installation
 
-You can install the package from GitHub with either `devtools`, `remotes`, or local package archive.
+You can install the package from GitHub with either `devtools` or `remotes`.
 
 ```R
 # Use remotes
@@ -31,9 +31,6 @@ remotes::install_github("YueweiXu-XJTLU/m6APrediction")
 # Use devtools
 install.packages("devtools")
 devtools::install_github("YueweiXu-XJTLU/m6APrediction")
-
-# Use local package archive (tar.gz)
-install.packages("m6APrediction_1.0.0.tar.gz", repos = NULL, type = "source")
 ```
 >  Note:
 >
