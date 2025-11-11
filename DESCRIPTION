@@ -1,0 +1,26 @@
+Package: m6APrediction
+Type: Package
+Title: Predicting m6A Sites Status with Machine Learning Model (Random Forest)
+Version: 1.0.0
+Authors@R: 
+    person("Yuewei", "Xu", email = "Yuewei.Xu23@student.xjtlu.edu.cn",
+           role = c("aut", "cre"))
+Description: m6APrediction provides tools for predicting m6A sites from
+    sequence-level and transcript-level features. The package provides two
+    exported functions, which return positive-class probability and a binary
+    status from a trained classifier. An internal helper converts fixed-length
+    5-mers into positional factors suitable for modeling. Functions inside this
+    package only support Random Forest models via 'randomForest'.
+License: MIT + file LICENSE
+Depends: R (>= 3.5.0)
+Imports:
+    randomForest
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+URL: https://github.com/YueweiXu-XJTLU/m6APrediction
+BugReports: https://github.com/YueweiXu-XJTLU/m6APrediction/issues
